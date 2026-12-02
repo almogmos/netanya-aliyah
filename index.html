@@ -47,7 +47,7 @@ p{margin:0;max-width:60ch}
 .fl-hi{position:absolute;left:52px;bottom:14px;white-space:nowrap;background:var(--orange);color:#fff;font-weight:700;font-size:13px;padding:6px 12px;border-radius:12px 12px 12px 2px;opacity:0;transform:translateX(-8px);transition:opacity .5s,transform .5s;direction:ltr}
 .fl-hi.on{opacity:1;transform:none}
 @media(max-width:1100px){#flight{left:4px;width:32px}.fl-end{width:32px}.fl-end svg,.fl-end img{width:26px;height:26px;padding:4px}.fl-end em{display:none}.fr-flag{margin-top:-4px;width:13px;height:7px}.fl-line{left:15px;top:44px;bottom:36px}.fl-plane{left:4px;top:44px;width:22px;height:22px}.fl-plane svg{width:22px;height:22px}.fl-hi{left:36px;bottom:4px}}
-@media(max-width:1100px){.band,.hero,footer{padding-left:44px}.logos{padding-left:44px}}
+@media(max-width:1100px){.band,.hero,footer{padding-left:44px}.logos{padding-left:44px!important}}
 
 /* reveal */
 .js .rv{opacity:0;transform:translateY(26px);transition:opacity .9s ease,transform .9s cubic-bezier(.2,.7,.2,1)}
@@ -62,6 +62,9 @@ p{margin:0;max-width:60ch}
 .hero{background:linear-gradient(180deg,#0b2470 0%,#1236a3 60%,#0a7fc4 100%);color:#fff;position:relative;overflow:hidden;padding:clamp(44px,6vw,84px) max(5vw,20px) 0}
 .hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(28px,5vw,64px);align-items:center}
 .hero h1{font-size:clamp(46px,6.6vw,88px);line-height:1}
+.hero h1 mark.fr{color:#0b2470;font-weight:800;padding:0 .25em;border-radius:.2em;background:linear-gradient(#fff,#fff) no-repeat right/100% 100%;transition:background-size .9s cubic-bezier(.2,.7,.2,1) .4s,color .3s .7s}
+.js .hero h1 mark.fr{background-size:0% 100%;color:#fff;animation:mk 1s cubic-bezier(.2,.7,.2,1) .5s forwards}
+@keyframes mk{to{background-size:100% 100%;color:#0b2470}}
 .hero h1 span{display:block;font-size:.46em;font-weight:500;line-height:1.25;margin-top:16px;color:#e5f3ff}
 .hero .lead{color:#cfe5ff;margin-top:22px;max-width:34ch}
 .pic svg{display:block;width:100%;max-width:520px;height:auto;margin-inline:auto}
@@ -194,8 +197,8 @@ p{margin:0;max-width:60ch}
 .js .path li{opacity:0;transform:translateY(24px) scale(.9);transition:opacity .7s ease,transform .8s cubic-bezier(.3,1.5,.5,1)}
 .js .path.in li{opacity:1;transform:none}
 @media(max-width:760px){.path{grid-template-columns:repeat(2,minmax(0,1fr));gap:26px 12px;max-width:420px;margin-inline:auto}.path::before{display:none}.path li:last-child{grid-column:1/-1}.path .dot{width:76px;height:76px}.path .dot svg{width:34px;height:34px}}
-.trio{margin-top:0!important;display:flex;align-items:center;justify-content:center;gap:12px clamp(18px,5vw,56px);flex-wrap:wrap;background:#fff;border-radius:22px;padding:18px 22px;margin-top:clamp(32px,5vw,56px)}
-.trio img{height:56px;width:auto}.trio .nt{height:70px}
+.trio{margin-top:0!important;display:flex;align-items:center;justify-content:center;gap:12px clamp(18px,5vw,56px);flex-wrap:nowrap;background:#fff;border-radius:22px;padding:18px 22px;margin-top:clamp(32px,5vw,56px)}
+.trio img{height:56px;width:auto;min-width:0;max-width:30%;object-fit:contain}.trio .nt{height:70px}
 .trio p{flex-basis:100%;text-align:center;color:#0d1b3d;font-weight:700;font-size:18px;max-width:none;order:-1}
 
 /* plan */
@@ -216,7 +219,7 @@ footer ul{margin:8px 0 0;padding-inline-start:20px}footer li{margin-bottom:6px;m
  body{font-size:16px}
  .logos{padding:10px 14px;gap:10px}.logos img{height:32px}.logos .nt{height:42px}.logos .of{height:30px}
  .stk div{font-size:12px}
- .trio img{height:40px}.trio .nt{height:52px}
+ .trio{gap:14px;padding:14px 12px}.trio img{height:30px}.trio .nt{height:42px}
  .ages{height:180px;gap:6px}.agel{gap:6px;font-size:12px}.age .p{font-size:15px}
 }
 @media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}html{scroll-behavior:auto}}
@@ -240,7 +243,7 @@ footer ul{margin:8px 0 0;padding-inline-start:20px}footer li{margin-bottom:6px;m
 <section class="hero" aria-labelledby="h1">
   <div class="wrap">
     <div>
-      <h1 id="h1">כמעט אחד מכל שניים<span>מהעולים שהגיעו לנתניה ב-2026 הגיע מצרפת</span></h1>
+      <h1 id="h1">כמעט אחד מכל שניים<span>מהעולים שהגיעו לנתניה ב-2026 הגיע <mark class="fr">מצרפת</mark></span></h1>
       <p class="lead">נתניה היא היעד המוביל של עולי צרפת בישראל. המשימה המשותפת שלנו: לעודד עלייה, לכוון את העולים שבוחרים בנתניה, ולאפשר לעולים להיקלט באופן מוצלח בישראל כבר מהיום הראשון.</p>
     </div>
     <div class="pic">
