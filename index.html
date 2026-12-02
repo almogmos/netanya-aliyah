@@ -69,7 +69,11 @@ p{margin:0;max-width:60ch}
 .hero .lead{color:#cfe5ff;margin-top:22px;max-width:34ch}
 .pic svg{display:block;width:100%;max-width:520px;height:auto;margin-inline:auto}
 .pu{transition:fill .7s ease,transform .7s cubic-bezier(.3,1.6,.5,1);transform-box:fill-box;transform-origin:50% 100%}
-.js .pu.off{transform:scale(.86)}
+.js .pu.off{transform:scale(.05,0);opacity:0}
+.pu{transition:transform .7s cubic-bezier(.3,1.5,.5,1),opacity .4s}
+.pic svg{border-radius:22px}
+.pcount .tri{border-radius:3px;background:linear-gradient(90deg,#1d3f9e 0 33%,#fff 33% 66%,#e4352b 66%)}
+.sea-drift{animation:sd 14s linear infinite}@keyframes sd{to{transform:translateX(-520px)}}
 .pcount{display:flex;gap:8px 18px;flex-wrap:wrap;justify-content:center;font-size:15px;color:#dcefff;margin-top:12px}
 .pcount i{display:inline-block;width:12px;height:12px;border-radius:50%;margin-inline-end:6px;vertical-align:-1px}
 .waves{display:block;width:calc(100% + 2*max(5vw,20px));margin:clamp(24px,4vw,48px) calc(-1*max(5vw,20px)) -1px;height:clamp(64px,9vw,120px)}
@@ -207,7 +211,7 @@ p{margin:0;max-width:60ch}
 .pl .ic{width:56px;height:56px;border-radius:16px;background:var(--band);display:grid;place-items:center}
 .pl .ic svg{width:30px;height:30px}
 .pl h3{font-size:21px}
-.pl .d{color:var(--orange);font-weight:800;font-size:30px;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
+.pl .d{direction:ltr;text-align:right;color:var(--orange);font-weight:800;font-size:30px;line-height:1.1;margin-top:6px;font-variant-numeric:tabular-nums}
 .pl .dt{font-size:14px;color:var(--soft)}
 .pl p{font-size:17px}
 @media(max-width:760px){.pl{grid-template-columns:56px minmax(0,1fr);padding:18px}.pl p{grid-column:1/-1}}
@@ -247,8 +251,8 @@ footer ul{margin:8px 0 0;padding-inline-start:20px}footer li{margin-bottom:6px;m
       <p class="lead">נתניה היא היעד המוביל של עולי צרפת בישראל. המשימה המשותפת שלנו: לעודד עלייה, לכוון את העולים שבוחרים בנתניה, ולאפשר לעולים להיקלט באופן מוצלח בישראל כבר מהיום הראשון.</p>
     </div>
     <div class="pic">
-      <svg id="people" viewBox="0 0 520 470" role="img" aria-label="מתוך כל 100 עולים לנתניה ב-2026, 48.5 מצרפת, 30.2 מרוסיה ו-21.3 משאר העולם"></svg>
-      <div class="pcount"><span><i style="background:#f7941d"></i>צרפת 48.5%</span><span><i style="background:#2f6fd6"></i>רוסיה 30.2%</span><span><i style="background:#9cc9ee"></i>שאר העולם 21.3%</span></div>
+      <svg id="people" viewBox="0 0 520 420" role="img" aria-label="מתוך כל 100 עולים לנתניה ב-2026, 48.5 מצרפת, 30.2 מרוסיה ו-21.3 משאר העולם"></svg>
+      <div class="pcount"><span><i class="tri"></i>צרפת 48.5%</span><span><i style="background:#2f6fd6"></i>רוסיה 30.2%</span><span><i style="background:#9cc9ee"></i>שאר העולם 21.3%</span></div>
     </div>
   </div>
   <svg class="waves" viewBox="0 0 1440 120" preserveAspectRatio="none" aria-hidden="true">
@@ -359,7 +363,7 @@ footer ul{margin:8px 0 0;padding-inline-start:20px}footer li{margin-bottom:6px;m
 
 <section class="band" id="plan">
   <div class="wrap">
-    <h2 class="rv">חמש הצעות לעבודה משותפת</h2>
+    <h2 class="rv">שש הצעות לעבודה משותפת</h2>
     <div class="plan" id="cards"></div>
   </div>
 </section>
@@ -402,12 +406,25 @@ $('w1').setAttribute('d',wave(16,46,720,0,2880));
 $('w2').setAttribute('d',wave(12,70,480,1.4,2880));
 $('w3').setAttribute('d',wave(8,98,1440,2.2,1440));
 
-/* hero people */
-const COL=i=>i<48?'#f7941d':i===48?'url(#half)':i<79?'#2f6fd6':'#9cc9ee';
-let g='<defs><symbol id="pp" viewBox="0 0 20 34"><circle cx="10" cy="7" r="6.2"/><path d="M1 33 V22 a9 9 0 0 1 18 0 V33 Z"/></symbol><linearGradient id="half" x1="1" x2="0" y1="0" y2="0"><stop offset=".5" stop-color="#f7941d"/><stop offset=".5" stop-color="#2f6fd6"/></linearGradient></defs>';
-for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10;g+=`<use href="#pp" x="${480-c*50}" y="${8+r*46}" width="22" height="37" class="pu${motion?' off':''}" fill="${motion?'rgba(255,255,255,.14)':COL(i)}" data-i="${i}"/>`}
-$('people').innerHTML=g;
-const lightPeople=()=>{document.querySelectorAll('.pu').forEach(u=>{const i=+u.dataset.i;setTimeout(()=>{u.setAttribute('fill',COL(i));u.classList.remove('off')},350+i*32)})};
+/* hero: 100 beach umbrellas on Netanya beach */
+{
+const B='#1d3f9e',W='#ffffff',RD='#e4352b',RU='#2f6fd6',OT='#9cc9ee';
+const kind=i=>i<48?'fr':i===48?'half':i<79?'ru':'ot';
+const wv=(y,a,p)=>{let d=`M0 ${y}`;for(let x=0;x<=1040;x+=10)d+=` L${x} ${(y+a*Math.sin(x/p*2*Math.PI)).toFixed(1)}`;return d+` V${y+40} H0Z`};
+let h=`<rect width="520" height="420" fill="#ffd9a8"/><circle cx="370" cy="96" r="40" fill="#ffb35c"/><circle cx="370" cy="96" r="58" fill="#ffb35c" opacity=".25"/>
+<path d="M60 52 q10-8 20 0 q10-8 20 0" fill="none" stroke="#c98a52" stroke-width="2.2" stroke-linecap="round"/><path d="M120 38 q8-6 16 0 q8-6 16 0" fill="none" stroke="#c98a52" stroke-width="2" stroke-linecap="round"/>
+<rect y="104" width="520" height="70" fill="#2b7bc4"/><g class="sea-drift"><path d="${wv(126,3,130)}" fill="#3f93d6"/></g><g class="sea-drift" style="animation-duration:20s;animation-direction:reverse"><path d="${wv(160,4,104)}" fill="#7fd0f2"/></g>
+<rect y="172" width="520" height="248" fill="#f3dcae"/><path d="M0 62 L48 70 L70 176 L0 176Z" fill="#d9b27c"/><path d="M0 62 L48 70 L52 90 L0 84Z" fill="#c79d66"/>`;
+for(let i=0;i<100;i++){const r=Math.floor(i/10),c=i%10,x=488-c*48,y=204+r*21,k=kind(i),R0=15;
+ const wg=(a0,a1,f)=>{const p=a=>[x+R0*Math.cos(a),y-R0*Math.sin(a)];const[x0,y0]=p(a0),[x1,y1]=p(a1);return `<path d="M${x} ${y} L${x0.toFixed(1)} ${y0.toFixed(1)} A${R0} ${R0} 0 0 0 ${x1.toFixed(1)} ${y1.toFixed(1)}Z" fill="${f}"/>`};
+ const cv=(k==='fr'||k==='half')?wg(0,Math.PI/3,k==='half'?RU:RD)+wg(Math.PI/3,2*Math.PI/3,W)+wg(2*Math.PI/3,Math.PI,B):wg(0,Math.PI,k==='ru'?RU:OT);
+ h+=`<line x1="${x}" y1="${y}" x2="${x}" y2="${y+9}" stroke="#8a6440" stroke-width="1.4"/><g class="pu${motion?' off':''}" data-i="${i}">${cv}<circle cx="${x}" cy="${y-R0}" r="1.6" fill="#8a6440"/></g>`}
+$('people').innerHTML=h;
+}
+const lightPeople=(n=1)=>{const us=document.querySelectorAll('.pu');
+  us.forEach(u=>{const i=+u.dataset.i;setTimeout(()=>u.classList.remove('off'),400+i*30)});
+  if(n<3)setTimeout(()=>{us.forEach(u=>u.classList.add('off'));setTimeout(()=>lightPeople(n+1),700)},400+99*30+700+1600);
+};
 
 /* stacked years */
 const yrs=[[2024,486,3891,618],[2025,797,1470,601],[2026,946,588,415]];
@@ -493,7 +510,7 @@ const rg=[[2024,341,145],[2025,610,187],[2026,780,166,1]],C=2*Math.PI*52;
 $('rings').innerHTML=rg.map(([y,d,c,now])=>{const p=d/(d+c);return `<div class="ring${now?' now':''}"><svg viewBox="0 0 130 130" role="img" aria-label="${y}: ${d} הגיעו ישירות מצרפת, ${c} שינו מעמד בארץ"><circle cx="65" cy="65" r="52" fill="none" stroke="var(--track)" stroke-width="13"/><circle class="arc" cx="65" cy="65" r="52" fill="none" stroke="#f7941d" stroke-width="13" stroke-linecap="round" transform="rotate(-90 65 65)" stroke-dasharray="${C}" stroke-dashoffset="${motion?C:C*(1-p)}" data-off="${C*(1-p)}"/><path transform="translate(54 28) scale(.95) rotate(45 12 12)" d="M21 16v-2l-8-5V3.5c0-.83-.67-1.5-1.5-1.5S10 2.67 10 3.5V9l-8 5v2l8-2.5V19l-2 1.5V22l3.5-1 3.5 1v-1.5L13 19v-5.5l8 2.5z" fill="var(--blue)"/><text x="65" y="84" text-anchor="middle" font-size="27" font-weight="800" fill="currentColor" font-family="Rubik,Arial">${Math.round(p*100)}%</text></svg><div class="y">${y}</div><div class="c">${d} ישירות<br>${c} שינו מעמד</div></div>`}).join('');
 
 /* icons */
-const ic={home:'<path d="M4 15 16 5l12 10v12a1 1 0 0 1-1 1h-7v-8h-8v8H5a1 1 0 0 1-1-1Z"/>',school:'<path d="M2 12 16 5l14 7-14 7Z"/><path d="M8 15v7c4 3 12 3 16 0v-7"/>',work:'<rect x="4" y="10" width="24" height="17" rx="3"/><path d="M11 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>',talk:'<path d="M5 6h22v15H14l-6 5v-5H5Z"/>',heart:'<path d="M16 27S4 20 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 15-12 15Z"/>',star:'<path d="M16 4l3.6 7.6 8.4 1-6.2 5.7 1.6 8.3L16 22.5 8.6 26.6l1.6-8.3L4 12.6l8.4-1Z"/>'};
+const ic={phone:'<rect x="9" y="3" width="14" height="26" rx="3"/><path d="M14 25h4"/><path d="M13 10h6M13 14h6M13 18h4"/>',home:'<path d="M4 15 16 5l12 10v12a1 1 0 0 1-1 1h-7v-8h-8v8H5a1 1 0 0 1-1-1Z"/>',school:'<path d="M2 12 16 5l14 7-14 7Z"/><path d="M8 15v7c4 3 12 3 16 0v-7"/>',work:'<rect x="4" y="10" width="24" height="17" rx="3"/><path d="M11 10V7a2 2 0 0 1 2-2h6a2 2 0 0 1 2 2v3"/>',talk:'<path d="M5 6h22v15H14l-6 5v-5H5Z"/>',heart:'<path d="M16 27S4 20 4 12a6 6 0 0 1 12-2 6 6 0 0 1 12 2c0 8-12 15-12 15Z"/>',star:'<path d="M16 4l3.6 7.6 8.4 1-6.2 5.7 1.6 8.3L16 22.5 8.6 26.6l1.6-8.3L4 12.6l8.4-1Z"/>'};
 const svgI=(k,c)=>`<svg viewBox="0 0 32 32" fill="none" stroke="${c}" stroke-width="2.4" stroke-linejoin="round" stroke-linecap="round" aria-hidden="true">${ic[k]}</svg>`;
 $('journey').innerHTML=[['talk','עברית','השפה שפותחת כל דלת'],['work','תעסוקה','פרנסה שמאפשרת'],['heart','קהילה ושייכות','חברים, שכנים ובית חם'],['home','פתרונות דיור','בית ראשון בעיר'],['school','חינוך','גנים ובתי ספר לילדים']].map((j,i)=>`<li style="transition-delay:${i*160}ms"><div class="dot">${svgI(j[0],'#f7941d')}</div><div><b>${j[1]}</b><span>${j[2]}</span></div></li>`).join('');
 
@@ -503,7 +520,8 @@ const cards=[
 ['work','תעסוקה','451','עולים מצרפת בגילאי 18 עד 55 הגיעו השנה','הכשרות מקצועיות משותפות עם העירייה, בתחומים שבהם יש ביקוש.'],
 ['heart','חיילים בודדים','131','צעירים בני 18 עד 25 מצרפת הגיעו השנה','חיזוק העבודה עם הבית לחיילים בודדים במכללת נתניה.'],
 ['star','אירועים משותפים','344','ילדים ובני נוער מצרפת הגיעו השנה','אירועים לעולים ולמשפחות, יחד עם הפנינג לעולים.'],
-['home','קליטה ראשונית','82%','מעולי צרפת לנתניה ב-2026 הגיעו ישירות מצרפת','דירות קלט ומסלול קליטה ראשונית מסודר בעיר.']];
+['home','קליטה ראשונית','82%','מעולי צרפת לנתניה ב-2026 הגיעו ישירות מצרפת','דירות קלט ומסלול קליטה ראשונית מסודר בעיר.'],
+['phone','נוכחות דיגיטלית בעלייאפ','Aliyapp','הרשת הדיגיטלית של הסוכנות היהודית לעולים','עמוד לעיריית נתניה ברשת עלייאפ: פרסום העיר, תכניות קליטה, אנשי קשר ועוד.']];
 $('cards').innerHTML=cards.map(c=>`<article class="pl rv"><div class="ic">${svgI(c[0],'var(--blue)')}</div><div><h3>${c[1]}</h3><div class="d">${c[2]}</div><div class="dt">${c[3]}</div></div><p>${c[4]}</p></article>`).join('');
 
 /* count up */
