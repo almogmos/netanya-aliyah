@@ -375,7 +375,7 @@ footer ul{margin:8px 0 0;padding-inline-start:20px}footer li{margin-bottom:6px;m
     <div>
       <h2 class="rv">הגל הבא כבר בדרך</h2>
       <p class="lead rv" id="pipe-lead">עלייה מגיעה בדרך כלל כשנה אחרי פתיחת התיק. ברוב השנים, מספר העולים מצרפת הוא כמחצית ממספר פותחי התיקים בשנה הקודמת. בשלב הזה <strong>אופק ישראלי והסוכנות היהודית</strong> פוגשים אותם עוד בצרפת.</p>
-      <div class="big rv" id="pipe-big"><b data-to="4000" data-pre="כ-">כ-4,000</b><span>עולים מצרפת צפויים ב-2027, לפי היחס בשנים קודמות. כרבע מהם, כ-1,000, צפויים לבחור בנתניה.</span></div>
+      <div class="big rv" id="pipe-big"><b data-to="5000" data-pre="כ-">כ-5,000</b><span>עולים מצרפת צפויים ב-2027. כרבע מהם, כ-1,200, צפויים לבחור בנתניה.</span></div>
     </div>
     <div class="rv">
       <div class="ctl" data-for="pipe"><div class="who" role="group" aria-label="מי"><button aria-pressed="true" data-g="fr">עולי צרפת</button><button aria-pressed="false" data-g="all">כלל העולם</button></div></div>
@@ -532,9 +532,9 @@ document.querySelectorAll('.ctl').forEach(s=>s.addEventListener('click',e=>{
 
 /* pipeline: files previous year vs olim this year */
 const PIPE={
- fr:{rows:[[2021,7278,3671],[2022,4688,2184],[2023,1976,1097],[2024,2912,2234,0,486],[2025,6770,3357,0,797],[2026,8160,4242,'part',946],[2027,7877,3940,'fc']],
+ fr:{rows:[[2021,7278,3671],[2022,4688,2184],[2023,1976,1097],[2024,2912,2234,0,486],[2025,6770,3357,0,797],[2026,8160,4242,'part',946],[2027,7877,5000,'fc']],
   lead:'עלייה מגיעה בדרך כלל כשנה אחרי פתיחת התיק. ברוב השנים, מספר העולים מצרפת הוא כמחצית ממספר פותחי התיקים בשנה הקודמת. בשלב הזה <strong>אופק ישראלי והסוכנות היהודית</strong> פוגשים אותם עוד בצרפת.',
-  big:['כ-4,000','עולים מצרפת צפויים ב-2027, לפי היחס בשנים קודמות. כרבע מהם, כ-1,000, צפויים לבחור בנתניה.'],
+  big:['כ-5,000','עולים מצרפת צפויים ב-2027. כרבע מהם, כ-1,200, צפויים לבחור בנתניה.'],
   src:'עולי צרפת. האחוז: עולים בשנה ביחס לפותחי התיקים בשנה שלפניה. עולים ב-2026 עד אוקטובר, וכוללים משני מעמד. לנתניה: נתוני הקליטה, 2026 עד תחילת דצמבר. 2027: הערכה בלבד.'},
  all:{rows:[[2021,28367,23973],[2022,28083,72316,'war'],[2023,44090,44060],[2024,32573,28831,0,4995],[2025,26266,18187,0,2868],[2026,21776,14983,'part',1949],[2027,19877,0,'open']],
   lead:'גם בכלל העולם, רוב פותחי התיקים עולים בשנה שאחרי. ב-2022 עלו הרבה יותר מפותחי התיקים, בעקבות המלחמה ברוסיה ובאוקראינה.',
@@ -543,9 +543,9 @@ const PIPE={
 function drawPipe(g,first){
   const P=PIPE[g],rows=P.rows,pm=Math.max(...rows.map(p=>Math.max(p[1],p[2])));
   $('pipe').innerHTML=rows.map(([y,fp,ol,k,nt])=>{
-    const pc=k==='fc'?'~50%<small>הערכה</small>':k==='open'?'':Math.round(ol/fp*100)+'%'+(k==='part'?'<small>עד אוקטובר</small>':k==='war'?'<small>מלחמת רוסיה-אוקראינה</small>':'');
-    const second=k==='open'?'':`<div class="tr"><div class="f fb" data-w="${ol/pm*100}"></div><span>${k==='fc'?'צפי: כ-4,000':fmt(ol)}</span></div>${nt?`<div class="tr"><div class="f fn" data-w="${nt/pm*100}"></div>${nt/pm>.2?`<span style="color:#fff;opacity:1">${fmt(nt)} (${Math.round(nt/ol*100)}%)</span>`:`<span class="out" style="inset-inline-start:calc(${nt/pm*100}% + 6px)">${fmt(nt)} (${Math.round(nt/ol*100)}%)</span>`}</div>`:''}`;
-    return `<div class="pr${k?' '+k:''}${k==='open'?' fc':''}"><div class="y">${y}</div><div class="bb" role="img" aria-label="${y}: ${fp} פתחו תיק בשנה הקודמת${k==='open'?'':', '+(k==='fc'?'צפי של כ-4,000 עולים':ol+' עלו')}"><div class="tr"><div class="f fa" data-w="${fp/pm*100}"></div><span>${fmt(fp)}${(k==='fc'||k==='open')?' · עד נובמבר':''}</span></div>${second}</div><div class="pc">${pc}</div></div>`}).join('');
+    const pc=k==='fc'?'צפי<small>הערכה</small>':k==='open'?'':Math.round(ol/fp*100)+'%'+(k==='part'?'<small>עד אוקטובר</small>':k==='war'?'<small>מלחמת רוסיה-אוקראינה</small>':'');
+    const second=k==='open'?'':`<div class="tr"><div class="f fb" data-w="${ol/pm*100}"></div><span>${k==='fc'?'צפי: כ-5,000':fmt(ol)}</span></div>${nt?`<div class="tr"><div class="f fn" data-w="${nt/pm*100}"></div>${nt/pm>.2?`<span style="color:#fff;opacity:1">${fmt(nt)} (${Math.round(nt/ol*100)}%)</span>`:`<span class="out" style="inset-inline-start:calc(${nt/pm*100}% + 6px)">${fmt(nt)} (${Math.round(nt/ol*100)}%)</span>`}</div>`:''}`;
+    return `<div class="pr${k?' '+k:''}${k==='open'?' fc':''}"><div class="y">${y}</div><div class="bb" role="img" aria-label="${y}: ${fp} פתחו תיק בשנה הקודמת${k==='open'?'':', '+(k==='fc'?'צפי של כ-5,000 עולים':ol+' עלו')}"><div class="tr"><div class="f fa" data-w="${fp/pm*100}"></div><span>${fmt(fp)}${(k==='fc'||k==='open')?' · עד נובמבר':''}</span></div>${second}</div><div class="pc">${pc}</div></div>`}).join('');
   $('pipe-lead').innerHTML=P.lead;$('pipe-src').textContent=P.src;
   const bb=$('pipe-big');bb.querySelector('span').textContent=P.big[1];
   if(!first){bb.querySelector('b').textContent=P.big[0]}
@@ -580,7 +580,7 @@ $('journey').innerHTML=[['talk','עברית','השפה שפותחת כל דלת'
 
 /* proposals */
 const cards=[
-['info','מידע והכוונה לפני העלייה','כ-1,000','עולים מצרפת צפויים לנתניה ב-2027','נוכחות של נתניה באירועי עלייה בצרפת, פיזית או דיגיטלית, מפגשים מקוונים עם נציגי העירייה, בשיתוף אופק ישראלי והסוכנות היהודית.'],
+['info','מידע והכוונה לפני העלייה','כ-1,200','עולים מצרפת צפויים לנתניה ב-2027','נוכחות של נתניה באירועי עלייה בצרפת, פיזית או דיגיטלית, מפגשים מקוונים עם נציגי העירייה, בשיתוף אופק ישראלי והסוכנות היהודית.'],
 ['phone','נוכחות דיגיטלית בעלייאפ','Aliyapp','הרשת הדיגיטלית של הסוכנות היהודית לעולים','הסוכנות היהודית תקים עמוד לעיריית נתניה ברשת עלייאפ, והעירייה תוכל לערוך אותו: פרסום העיר, תכניות קליטה, אנשי קשר ועוד.','https://www.aliyapp.org/Partner_Organizations/post/netanya-municipality---aliyah-absorption-social-integration-division-uetLBwJBP4R33tk'],
 ['talk','מנגנון עבודה קבוע','כ-180','ממוצע העולים החדשים לנתניה בכל חודש ב-2026 (מכל העולם)','פגישת היכרות ופורום עבודה קבוע. מאז שהאולפנים הועברו לחברה למתנ"סים, הקשר הישיר בין הסוכנות לעירייה פחת.'],
 ['work','תעסוקה','451','עולים מצרפת בגילאי 18 עד 55 הגיעו השנה','הכשרות מקצועיות משותפות עם העירייה, בתחומים שבהם יש ביקוש.'],
